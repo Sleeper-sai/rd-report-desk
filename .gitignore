@@ -1,0 +1,21 @@
+# Allow only reviewed source and documentation. Add new source files here explicitly.
+/*
+!/.gitignore
+!/README.md
+!/USER-GUIDE.md
+!/Vsto/
+
+/Vsto/*
+!/Vsto/.gitignore
+!/Vsto/README.md
+!/Vsto/RdReportVsto.csproj
+!/Vsto/MonthlyReport.cs
+!/Vsto/ReportExporter.cs
+!/Vsto/ReportRibbon.cs
+!/Vsto/ThisAddIn.cs
+!/Vsto/ThisAddIn.Designer.cs
+!/Vsto/ThisAddIn.Designer.xml
+!/Vsto/Properties/
+
+/Vsto/Properties/*
+!/Vsto/Properties/AssemblyInfo.cs
