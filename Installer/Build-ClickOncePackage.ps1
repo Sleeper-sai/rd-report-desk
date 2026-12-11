@@ -53,6 +53,27 @@ try {
     foreach ($name in 'LICENSE', 'USER-GUIDE.md') {
         Copy-Item -LiteralPath (Join-Path $root $name) -Destination $publish
     }
+    $assets = Get-Content -LiteralPath (Join-Path $root 'Vsto/obj/project.assets.json') -Raw | ConvertFrom-Json -AsHashtable
+    $noticeRoot = Join-Path $publish 'Third-Party Notices'
+    foreach ($library in $assets.libraries.Values) {
+        $notices = $library.files | Where-Object { $_ -match '^(LICENSE|THIRD-PARTY-NOTICES)\.TXT$' }
+        foreach ($notice in $notices) {
+            $relativePath = Join-Path $library.path $notice
+            $source = $assets.packageFolders.Keys |
+                ForEach-Object { Join-Path $_ $relativePath } |
+                Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+                Select-Object -First 1
+            if (!$source) { throw "Restored package notice missing: $relativePath" }
+            $destination = New-Item -ItemType Directory -Path (Join-Path $noticeRoot $library.path) -Force
+            Copy-Item -LiteralPath $source -Destination $destination.FullName
+        }
+    }
+    $pdfsharpNotice = New-Item -ItemType Directory -Path (Join-Path $noticeRoot 'pdfsharp-gdi/6.2.4') -Force
+    $pdfsharpLicense = Join-Path $pdfsharpNotice.FullName 'LICENSE.txt'
+    Invoke-WebRequest 'https://raw.githubusercontent.com/empira/PDFsharp/v6.2.4/LICENSE' -OutFile $pdfsharpLicense
+    if ((Get-FileHash -LiteralPath $pdfsharpLicense).Hash -ne '3C648A5072BD7F7386CA28687780489A708A57ED75F13927BC16DD3E34AF3BF7') {
+        throw 'PDFsharp license checksum mismatch.'
+    }
     'CI verification build. The ClickOnce manifests use a temporary self-signed certificate. The outer Setup.exe is unsigned.' |
         Set-Content -LiteralPath (Join-Path $publish 'BUILD-NOTES.txt')
     Compress-Archive -Path (Join-Path $publish '*') -DestinationPath $zip -Force
