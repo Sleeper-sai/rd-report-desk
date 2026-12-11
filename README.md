@@ -1,6 +1,8 @@
 # RD Report PDF for Excel
 
-Version 1.0.0 is a C# VSTO add-in for Windows desktop Excel. It exports RD Installment Reports to PDF by E-Banking reference and produces A4 monthly analytics with a review step for matching installment records.
+Version 1.1.0
+
+RD Report PDF is a C# VSTO add-in for Windows desktop Excel. It splits RD Installment Reports into PDF pages by E-Banking reference and exports monthly analytics as an A4 PDF or a filterable Excel workbook. The monthly workflow includes duplicate review and reconciliation before saving.
 
 - [User guide](USER-GUIDE.md) for installation, PDF exports, monthly analytics, and duplicate review
 - [Build and deployment](Vsto/README.md) for building and signing the VSTO project

@@ -26,16 +26,39 @@
     <NoStandardLibraries>false</NoStandardLibraries>
     <RootNamespace>RdReportVsto</RootNamespace>
     <AssemblyName>RdReportVsto</AssemblyName>
-    <LoadBehavior>3</LoadBehavior>
-    <FriendlyName>RD Report PDF</FriendlyName>
     <Description>Export RD Installment Reports by E-Banking reference</Description>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <DefineConstants>VSTO40</DefineConstants>
+    <ResolveComReferenceSilent>true</ResolveComReferenceSilent>
     <BootstrapperEnabled>true</BootstrapperEnabled>
     <BootstrapperComponentsLocation>HomeSite</BootstrapperComponentsLocation>
-    <ResolveComReferenceSilent>true</ResolveComReferenceSilent>
+    <PublishUrl>publish/</PublishUrl>
+    <InstallUrl />
+    <TargetCulture>en</TargetCulture>
+    <ApplicationVersion>1.1.0.0</ApplicationVersion>
+    <AutoIncrementApplicationRevision>false</AutoIncrementApplicationRevision>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>days</UpdateIntervalUnits>
+    <IsWebBootstrapper>False</IsWebBootstrapper>
+    <ProductName>RdReportVsto</ProductName>
+    <PublisherName />
+    <SupportUrl />
+    <FriendlyName>RD Report PDF</FriendlyName>
+    <OfficeApplicationDescription />
+    <LoadBehavior>3</LoadBehavior>
   </PropertyGroup>
   <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
     <BootstrapperPackage Include="Microsoft.VSTORuntime.4.0">
       <Visible>False</Visible>
       <ProductName>Microsoft Visual Studio 2010 Tools for Office Runtime %28x86 and x64%29</ProductName>
@@ -212,7 +235,6 @@
   <!-- Include the build rules for a C# project. -->
   <PropertyGroup>
     <SignManifests>true</SignManifests>
-    <ApplicationVersion>1.0.0.0</ApplicationVersion>
   </PropertyGroup>
   <Import Project="Signing.local.props" Condition="Exists('Signing.local.props')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
