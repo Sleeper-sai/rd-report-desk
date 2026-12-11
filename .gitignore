@@ -1,9 +1,17 @@
 # Allow only reviewed source and documentation. Add new source files here explicitly.
 /*
 !/.gitignore
+!/LICENSE
+!/CODE-SIGNING-POLICY.md
 !/README.md
 !/USER-GUIDE.md
 !/Vsto/
+!/Installer/
+
+/Installer/*
+!/Installer/Setup.cs
+!/Installer/Build-SingleInstaller.ps1
+!/Installer/README.md
 
 /Vsto/*
 !/Vsto/.gitignore

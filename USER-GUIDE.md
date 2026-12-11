@@ -12,6 +12,10 @@ RD Report PDF runs in **Microsoft Excel desktop for Windows**. To install it on 
 
 If you built the add-in locally, the development build registers it for your Windows account. Restart Excel after each rebuild to load the updated version.
 
+### Uninstall the published add-in
+
+Close Excel, then open **Windows Settings → Apps → Installed apps**. Find **RD Report PDF** and choose **Uninstall**. If the add-in was registered by a Visual Studio development build, remove it using that project's **Build → Clean Solution** command. Reopen Excel afterward.
+
 ## 2. Set your export folder
 
 1. In Excel, open **RD Report → Set Export Folder**.
