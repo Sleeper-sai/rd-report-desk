@@ -27,3 +27,9 @@
 
 /Vsto/Properties/*
 !/Vsto/Properties/AssemblyInfo.cs
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/build-installer.yml
+!/Installer/Build-ClickOncePackage.ps1
